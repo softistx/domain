@@ -4,7 +4,7 @@
 number's written form, not on `value * 10 ** decimals`:
 
 ```ts
-import { round } from '@nxgt/units';
+import { round } from '@softistx/units';
 
 round(1.005, 2); // 1.01  (Math.round(1.005 * 100) / 100 gives 1)
 round(0.1 + 0.2, 2); // 0.3
@@ -18,7 +18,7 @@ otherwise `UnitsError` with code `invalid-decimals` or `not-finite`.
 ## Refusing an entry
 
 ```ts
-import { assertDecimals, decimalPlaces } from '@nxgt/units';
+import { assertDecimals, decimalPlaces } from '@softistx/units';
 
 decimalPlaces(2.55); // 2
 assertDecimals(2.55, 1); // throws, code 'too-many-decimals'

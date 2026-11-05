@@ -10,7 +10,7 @@ A `Unit` has four fields:
 | `decimals` | the finest decimals a quantity in this unit keeps                     |
 
 ```ts
-import { convert, type Unit } from '@nxgt/units';
+import { convert, type Unit } from '@softistx/units';
 
 const kg: Unit = { id: 'kg', family: 'mass', factor: 1000, decimals: 3 };
 const g: Unit = { id: 'g', family: 'mass', factor: 1, decimals: 0 };

@@ -4,7 +4,7 @@ Every failure is a `UnitsError` with a stable `code`. Switch on the `code`,
 never the message.
 
 ```ts
-import { UnitsError } from '@nxgt/units';
+import { UnitsError } from '@softistx/units';
 
 try {
 	resolveQuantity(input, context);

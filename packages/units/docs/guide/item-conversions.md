@@ -5,7 +5,7 @@ own table of `Conversion { unitId, factor }`: one `unitId` equals `factor` of
 the **item's base unit**.
 
 ```ts
-import { resolveQuantity } from '@nxgt/units';
+import { resolveQuantity } from '@softistx/units';
 
 const context = {
 	base: 'kg', // the item's base unit id

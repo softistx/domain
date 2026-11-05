@@ -1,4 +1,4 @@
-# `@nxgt/units`
+# `@softistx/units`
 
 Units of measure with no I/O and no database. Units belong to a **family**
 (mass, volume, ...) and convert through a linear factor; an item can carry its
@@ -10,7 +10,7 @@ frozen and its value in the item's base unit. Rounding is decimal-safe:
 ## Install
 
 ```bash
-bun add @nxgt/units
+bun add @softistx/units
 ```
 
 Peer: `typescript` `^6.0.3 || ^7.0.0`, with `"moduleResolution": "bundler"`;
@@ -19,7 +19,7 @@ Peer: `typescript` `^6.0.3 || ^7.0.0`, with `"moduleResolution": "bundler"`;
 ## Units and conversion
 
 ```ts
-import { convert, type Unit } from '@nxgt/units';
+import { convert, type Unit } from '@softistx/units';
 
 const kg: Unit = { id: 'kg', family: 'mass', factor: 1000, decimals: 3 };
 const g: Unit = { id: 'g', family: 'mass', factor: 1, decimals: 0 };
@@ -34,7 +34,7 @@ stays inside one family; another family throws `no-conversion-path`.
 ## Rounding and entry
 
 ```ts
-import { assertDecimals, round } from '@nxgt/units';
+import { assertDecimals, round } from '@softistx/units';
 
 round(1.005, 2); // 1.01, half away from zero
 round(-2.5, 0); // -3
@@ -44,7 +44,7 @@ assertDecimals(2.55, 1); // throws UnitsError, code 'too-many-decimals'
 ## An item's quantity
 
 ```ts
-import { resolveQuantity } from '@nxgt/units';
+import { resolveQuantity } from '@softistx/units';
 
 const units = [
 	{ id: 'kg', family: 'mass', factor: 1000, decimals: 3 },
