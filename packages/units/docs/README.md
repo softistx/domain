@@ -1,4 +1,4 @@
-# `@nxgt/units` documentation
+# `@softistx/units` documentation
 
 Pure unit-of-measure helpers: no I/O, no dependency.
 

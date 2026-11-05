@@ -12,8 +12,9 @@ concurrency:
 jobs:
   ci:
     name: CI
-    # GitHub-hosted: no service is needed, the packages are pure.
-    runs-on: ubuntu-latest
+    # The runner comes from the org variable CI_RUNNER_LIBS, JSON: a string or a
+    # label array; ubuntu-latest when unset. No service is needed, the packages are pure.
+    runs-on: ${{ fromJSON(vars.CI_RUNNER_LIBS || '"ubuntu-latest"') }}
     timeout-minutes: 15
     steps:
       - name: Checkout code

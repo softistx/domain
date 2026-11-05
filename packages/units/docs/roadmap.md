@@ -1,6 +1,6 @@
 # Roadmap
 
-Where `@nxgt/units` is going. A direction, not a commitment: the version an
+Where `@softistx/units` is going. A direction, not a commitment: the version an
 item shipped in is the only number on this page.
 
 ## Now

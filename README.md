@@ -1,10 +1,10 @@
 # nxgt-domain
 
-Domain building blocks, published to npm as `@nxgt/*`: pure, typed, no I/O.
+Domain building blocks, published to GitHub Packages as `@softistx/*` (private): pure, typed, no I/O.
 
-| Package                         | What it is                                                                             |
-| ------------------------------- | -------------------------------------------------------------------------------------- |
-| [`@nxgt/units`](packages/units) | units of measure: families, item conversions, decimal-safe rounding, frozen quantities |
+| Package                             | What it is                                                                             |
+| ----------------------------------- | -------------------------------------------------------------------------------------- |
+| [`@softistx/units`](packages/units) | units of measure: families, item conversions, decimal-safe rounding, frozen quantities |
 
 Bun workspace, versioned with changesets. See [AGENTS.md](AGENTS.md).
 

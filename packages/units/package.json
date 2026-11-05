@@ -1,5 +1,5 @@
 {
-	"name": "@nxgt/units",
+	"name": "@softistx/units",
 	"version": "0.1.0",
 	"description": "Units of measure without I/O: families with a linear factor, per-item conversion tables, decimal-safe rounding and frozen quantities",
 	"license": "MIT",
@@ -34,8 +34,8 @@
 		"directory": "packages/units"
 	},
 	"publishConfig": {
-		"registry": "https://registry.npmjs.org",
-		"access": "public"
+		"registry": "https://npm.pkg.github.com",
+		"access": "restricted"
 	},
 	"scripts": {
 		"build": "bun run ../../build.ts",
