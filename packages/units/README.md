@@ -13,6 +13,14 @@ frozen and its value in the item's base unit. Rounding is decimal-safe:
 bun add @softistx/units
 ```
 
+The package is private on GitHub Packages: map the scope in `bunfig.toml` and
+export a token with `read:packages` (`export GITHUB_TOKEN=$(gh auth token)`).
+
+```toml
+[install.scopes]
+"@softistx" = { url = "https://npm.pkg.github.com/", token = "$GITHUB_TOKEN" }
+```
+
 Peer: `typescript` `^6.0.3 || ^7.0.0`, with `"moduleResolution": "bundler"`;
 `nodenext` is not supported. ESM only, no dependency.
 
