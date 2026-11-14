@@ -1,6 +1,6 @@
 # nxgt-domain
 
-Domain building blocks, published to GitHub Packages as `@softistx/*` (private): pure, typed, no I/O.
+Domain building blocks, published to the private registry npm.softistx.com as `@softistx/*`: pure, typed, no I/O.
 
 | Package                             | What it is                                                                             |
 | ----------------------------------- | -------------------------------------------------------------------------------------- |
