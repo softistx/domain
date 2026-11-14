@@ -38,7 +38,7 @@ import { type Tarball, tarballProblems } from './tarball';
  *     publish without a word.
  *   - **test code**: a `*.spec.*`, a `*.test.*`, a snapshot, or a
  *     `<subject>.fixtures.*` file.
- *   - a **package not published privately to GitHub Packages**: its
+ *   - a **package not published privately to npm.softistx.com**: its
  *     `publishConfig` must name `https://npm.softistx.com` and
  *     `access: "restricted"`. `bun publish` reads the manifest, not the
  *     changeset config's `access`, and a package left on npmjs's defaults
@@ -78,7 +78,7 @@ export async function manifestProblems(
 	return problems;
 }
 
-/** A package whose `publishConfig` does not send it, restricted, to GitHub Packages. */
+/** A package whose `publishConfig` does not send it, restricted, to npm.softistx.com. */
 export function accessProblems(manifest: Record<string, unknown>): string[] {
 	const name = manifest.name as string;
 	const config = manifest.publishConfig as Record<string, unknown> | undefined;

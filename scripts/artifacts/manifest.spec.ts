@@ -71,7 +71,7 @@ describe('manifestShapeProblems', () => {
 });
 
 describe('accessProblems', () => {
-	test('accepts a package published restricted to GitHub Packages', () => {
+	test('accepts a package published restricted to npm.softistx.com', () => {
 		expect(
 			accessProblems({
 				name: '@softistx/zod',
