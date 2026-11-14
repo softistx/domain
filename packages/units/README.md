@@ -13,12 +13,12 @@ frozen and its value in the item's base unit. Rounding is decimal-safe:
 bun add @softistx/units
 ```
 
-The package is private on GitHub Packages: map the scope in `bunfig.toml` and
-export a token with `read:packages` (`export GITHUB_TOKEN=$(gh auth token)`).
+The package is private on the registry npm.softistx.com: map the scope in
+`bunfig.toml` and give Bun the registry token (`NPM_REGISTRY_TOKEN`).
 
 ```toml
 [install.scopes]
-"@softistx" = { url = "https://npm.pkg.github.com/", token = "$GITHUB_TOKEN" }
+"@softistx" = { url = "https://npm.softistx.com/", token = "$NPM_REGISTRY_TOKEN" }
 ```
 
 Peer: `typescript` `^6.0.3 || ^7.0.0`, with `"moduleResolution": "bundler"`;
