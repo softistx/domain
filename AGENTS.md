@@ -32,8 +32,6 @@ A package is public from its first commit: never `"private": true`;
 - Public on npmjs under `@softistx` (the move of 2026-11-04, public on npmjs since 2026-11-19): `scripts/publish.ts`, `scripts/publish/*`, `scripts/close-released-issues*`,
   the workflows and `.github/actions/setup` differ from nxgt-data. There is no `bunfig.toml`.
 - `setup/action.yml` does not set `REDISMS_DISABLE_POSTINSTALL` (no Redis here).
-- `biome.json` excludes `.github/workflows/publish.yml`. Temporary, until
-  nxgt-core#440 (see Publishing).
 - `scripts/verify-artifacts.ts` names its temp directory `nxgt-domain-verify-`.
 - Bun is pinned to 1.4.4 (`packageManager` and the setup action), nxgt-data is on 1.4.3.
 - `biome.json`'s `$schema` is 2.6.3, the Biome `bun.lock` resolves.
@@ -81,12 +79,10 @@ A package is public from its first commit: never `"private": true`;
 - **nxgt-core is canonical** for `scripts/publish.ts`, `scripts/publish/*`,
   `scripts/close-released-issues{,-lib,-git}.ts` (and the spec) and
   `publish.yml`: they are verbatim copies (`cmp` against nxgt-core's), last
-  re-copied at abb0ef3 (nxgt-core#439). Change nxgt-core's first, then every
+  re-copied at efd1b91 (`publish.yml`, nxgt-core#441) and abb0ef3 (the scripts,
+  nxgt-core#439). Change nxgt-core's first, then every
   copy. `close-released-issues-copy.spec.ts` is left out: it reads nxgt-core's
-  `plugins/` folder, absent here. Biome skips `publish.yml` (`biome.json`
-  `files.includes`). Temporary, until nxgt-core#440: Biome 2.6.3 formats YAML
-  and rejects the canonical file's single-quoted `save-cache: 'false'`. Drop
-  the exclusion with the re-copy that brings #440's fix.
+  `plugins/` folder, absent here.
 - `PUBLISH_DRY_RUN=1` adds `--dry-run`: a dry run needs no token (it reads
   npmjs anonymously), makes no git tag and writes no `$GITHUB_OUTPUT`; a real
   run fails fast without `$NPM_TOKEN`. To redo a failed job:
