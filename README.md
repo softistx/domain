@@ -1,6 +1,8 @@
 # nxgt-domain
 
-Domain building blocks, published to the private registry npm.softistx.com as `@softistx/*`: pure, typed, no I/O.
+Domain building blocks, published as `@softistx/*`: pure, typed, no I/O.
+
+Public on npmjs; a registry that proxies npmjs keeps working.
 
 | Package                             | What it is                                                                             |
 | ----------------------------------- | -------------------------------------------------------------------------------------- |

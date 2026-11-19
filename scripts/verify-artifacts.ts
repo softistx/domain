@@ -78,7 +78,7 @@ async function tarballsSound(
 			'`workspace:` spec produces, an exact pin on a sibling, a package that\n' +
 			'lists itself, a license other than MIT or no LICENSE shipped, a\n' +
 			'`files` entry the tarball does not hold, test code shipped, or a\n' +
-			'package not published privately to the registry npm.softistx.com. See AGENTS.md.',
+			'scoped package not published as public. See AGENTS.md.',
 	);
 	return false;
 }
