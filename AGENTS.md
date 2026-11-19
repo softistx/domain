@@ -20,15 +20,17 @@ and `scripts/workspace.ts` are copied byte for byte from
 nxgt-data: a change goes to nxgt-data first. Imports carry no extension and
 consumers resolve with `"moduleResolution": "bundler"`; every package README says so.
 
-Every package starts `"private": true`; removing it is its own commit.
+A package is public from its first commit: never `"private": true`;
+`accessProblems` (`scripts/artifacts/manifest.ts`) refuses it.
 
 ## Declared divergences from nxgt-data
 
 - No services: no Redis, Mongo, Meilisearch or SeaweedFS scripts, no cache
   steps in `ci.yml`, no `newest-peers` job, no `nxgt-versions` workflow, no
-  `examples/`. CI runs on `pull_request` only (no cache to warm on `push`).
+  `examples/`. CI runs on `pull_request` only; `release.yml` on `push` to `develop`
+  saves the Bun cache that pull requests restore.
 - Public on npmjs under `@softistx` (the move of 2026-11-04, public on npmjs since 2026-11-19): `scripts/publish.ts`, `scripts/publish/*`, `scripts/close-released-issues*`,
-  `scripts/artifacts/manifest.ts`, the workflows and `.github/actions/setup` differ from nxgt-data. There is no `bunfig.toml`.
+  the workflows and `.github/actions/setup` differ from nxgt-data. There is no `bunfig.toml`.
 - `setup/action.yml` does not set `REDISMS_DISABLE_POSTINSTALL` (no Redis here).
 - `scripts/verify-artifacts.ts` names its temp directory `nxgt-domain-verify-`.
 - Bun is pinned to 1.4.4 (`packageManager` and the setup action), nxgt-data is on 1.4.3.
