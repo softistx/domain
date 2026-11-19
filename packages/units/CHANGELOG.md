@@ -1,5 +1,11 @@
 # @nxgt/units
 
+## 0.2.1
+
+### Patch Changes
+
+- [#13](https://github.com/softistx/nxgt-domain/pull/13) [`dbc784d`](https://github.com/softistx/nxgt-domain/commit/dbc784d5c6004a1651e857905d78261991cc24fd) Thanks [@SteveGT96](https://github.com/SteveGT96)! - The package is now public on npmjs: install it with a plain `bun add @softistx/units`, with no registry mapping, `bunfig.toml` or token. A registry that proxies npmjs keeps working.
+
 ## 0.2.0
 
 ### Minor Changes
