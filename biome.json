@@ -8,12 +8,7 @@
 	},
 	"files": {
 		"ignoreUnknown": false,
-		"includes": [
-			"**",
-			"!**/dist",
-			"!.changeset/*.md",
-			"!.github/workflows/publish.yml"
-		]
+		"includes": ["**", "!**/dist", "!.changeset/*.md"]
 	},
 	"formatter": {
 		"enabled": true,
