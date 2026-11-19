@@ -13,13 +13,8 @@ frozen and its value in the item's base unit. Rounding is decimal-safe:
 bun add @softistx/units
 ```
 
-The package is private on the registry npm.softistx.com: map the scope in
-`bunfig.toml` and give Bun the registry token (`NPM_REGISTRY_TOKEN`).
-
-```toml
-[install.scopes]
-"@softistx" = { url = "https://npm.softistx.com/", token = "$NPM_REGISTRY_TOKEN" }
-```
+Public on npmjs; a registry that proxies npmjs keeps working. No registry
+setup, `bunfig.toml` or token is needed.
 
 Peer: `typescript` `^6.0.3 || ^7.0.0`, with `"moduleResolution": "bundler"`;
 `nodenext` is not supported. ESM only, no dependency.

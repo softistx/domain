@@ -7,7 +7,7 @@ repository's own. `CLAUDE.md` points here and holds nothing else.
 ## What this is
 
 A library monorepo in the nxgt-data pattern (`nxgt-monorepo:lay-out-a-library-monorepo`):
-a Bun workspace, `packages/*` published to the private registry npm.softistx.com as `@softistx/*`, and to GitHub Packages as well until 2026-12-14, with changesets.
+a Bun workspace, `packages/*` published as `@softistx/*`, public on npmjs and nowhere else (owner, 2026-11-19), with changesets.
 `@softistx/units` was `@nxgt/units` on npm; on 2026-11-04 the owner approved the move, and the old
 `@nxgt/units` versions on npm are deprecated and get no new release.
 Packages are pure domain helpers: no I/O, no database, no framework.
@@ -27,9 +27,8 @@ Every package starts `"private": true`; removing it is its own commit.
 - No services: no Redis, Mongo, Meilisearch or SeaweedFS scripts, no cache
   steps in `ci.yml`, no `newest-peers` job, no `nxgt-versions` workflow, no
   `examples/`. CI runs on `pull_request` only (no cache to warm on `push`).
-- npm.softistx.com under `@softistx`, private, with a 30-day dual publish to GitHub Packages (the move of 2026-11-04, the registry switch of 2026-11-14):
-  `bunfig.toml`, `scripts/publish.ts`, `scripts/artifacts/manifest.ts`, the workflows and
-  `.github/actions/setup` differ from nxgt-data, which still publishes `@nxgt/*` to npm.
+- Public on npmjs under `@softistx` (the move of 2026-11-04, public on npmjs since 2026-11-19): `scripts/publish.ts`, `scripts/publish/*`, `scripts/close-released-issues*`,
+  `scripts/artifacts/manifest.ts`, the workflows and `.github/actions/setup` differ from nxgt-data. There is no `bunfig.toml`.
 - `setup/action.yml` does not set `REDISMS_DISABLE_POSTINSTALL` (no Redis here).
 - `scripts/verify-artifacts.ts` names its temp directory `nxgt-domain-verify-`.
 - Bun is pinned to 1.4.4 (`packageManager` and the setup action), nxgt-data is on 1.4.3.
@@ -51,21 +50,31 @@ Every package starts `"private": true`; removing it is its own commit.
 
 ## Publishing
 
-`publishConfig` is `{ "registry": "https://npm.softistx.com", "access": "restricted" }`
-on every package, which `verify:artifacts` checks. Every version goes to two
-registries for 30 days from 2026-11-14: npm.softistx.com first (primary,
-`NPM_REGISTRY_PUBLISH_TOKEN`), then GitHub Packages (`GITHUB_TOKEN`).
-`scripts/publish.ts` asks each registry whether a version exists (`isPublished`:
-a 404 means not published, a 401 or 403 throws), then runs
-`bun publish --config=<temporary bunfig> --registry=<url>` with
-`publishConfig.registry` pointed at that registry for the call and restored
-after; `bun scripts/publish.ts --dry-run` packs without publishing. Installs
-read `bunfig.toml` (`[install.scopes] "@softistx"`, `token = "$NPM_REGISTRY_TOKEN"`),
-never a committed `.npmrc`; locally `NPM_REGISTRY_TOKEN` and
-`NPM_REGISTRY_PUBLISH_TOKEN` come from `~/.zshenv`, and `GITHUB_TOKEN` from
-`gh auth token`. The release job has `permissions: packages: write` for the
-GitHub Packages copy and gets the org secrets `NPM_REGISTRY_TOKEN` and
-`NPM_REGISTRY_PUBLISH_TOKEN`; there is no npm environment or `NPM_TOKEN`. An
-install step that reads a sibling @softistx package passes
-`token: ${{ secrets.NPM_REGISTRY_TOKEN }}` to the setup action. Workflows run on
-`${{ fromJSON(vars.CI_RUNNER_LIBS || '"ubuntu-latest"') }}` with Node 24.
+- **Public on npmjs and nowhere else** (owner, 2026-11-19): `publishConfig` is
+  `{ "registry": "https://registry.npmjs.org", "access": "public" }` on every
+  package, which `verify:artifacts` checks (`accessProblems`), and
+  `.changeset/config.json` says `public`. Never npm.softistx.com or GitHub
+  Packages, never two registries. There is no `bunfig.toml` and no `.npmrc`:
+  everything installs from npmjs, with no token. A registry that proxies npmjs
+  keeps working for consumers. There is no npm token on the laptop: publishing
+  is for CI.
+- **`publish.yml` is the one workflow that publishes**, with the org secret
+  `NPM_TOKEN` (no `environment`, no repository secret), on `push: tags` (`v*`,
+  `**@*`), `release: published` and `workflow_dispatch`, concurrency group
+  `publish-<sha>`. It refuses a commit that is not an ancestor of `develop`,
+  builds, runs `verify:artifacts`, then `scripts/publish.ts`, which skips a
+  version already on npmjs. `save-cache: 'false'` on its `setup` uses stops the
+  cache post-save from hanging. Its `close-issues` job closes the issues the
+  published versions fixed. `release.yml` only opens the Version PR
+  (`chore: version packages`); merging it publishes nothing.
+- **A release**: merge the Version PR, then from an up-to-date `develop` run
+  `bunx changeset tag && git push --follow-tags` (or
+  `gh release create <pkg>@<ver> --verify-tag`); a tag pushed by
+  `GITHUB_TOKEN` triggers nothing. Check each version with
+  `npm view <name> version --registry https://registry.npmjs.org`.
+- Before a package's first public publish, `npm pack --dry-run` must show no
+  secret, no private app name and no licensed asset.
+- `scripts/publish.ts`, `scripts/publish/*`, `scripts/close-released-issues*`
+  and `publish.yml` are copies of nxgt-core's / nxgt-di's: change nxgt-core's
+  first, then every copy. Workflows run on
+  `${{ fromJSON(vars.CI_RUNNER_LIBS || '"ubuntu-latest"') }}` with Node 24.
