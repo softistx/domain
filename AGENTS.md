@@ -76,7 +76,16 @@ A package is public from its first commit: never `"private": true`;
   `npm view <name> version --registry https://registry.npmjs.org`.
 - Before a package's first public publish, `npm pack --dry-run` must show no
   secret, no private app name and no licensed asset.
-- `scripts/publish.ts`, `scripts/publish/*`, `scripts/close-released-issues*`
-  and `publish.yml` are copies of nxgt-core's / nxgt-di's: change nxgt-core's
-  first, then every copy. Workflows run on
+- **nxgt-core is canonical** for `scripts/publish.ts`, `scripts/publish/*`,
+  `scripts/close-released-issues{,-lib,-git}.ts` (and the spec) and
+  `publish.yml`: they are verbatim copies (`cmp` against nxgt-core's), last
+  re-copied at abb0ef3 (nxgt-core#439). Change nxgt-core's first, then every
+  copy. `close-released-issues-copy.spec.ts` is left out: it reads nxgt-core's
+  `plugins/` folder, absent here. Biome skips `publish.yml` (`biome.json`
+  `files.includes`): its single-quoted `save-cache: 'false'` is the canonical text.
+- `PUBLISH_DRY_RUN=1` adds `--dry-run`: a dry run needs no token (it reads
+  npmjs anonymously), makes no git tag and writes no `$GITHUB_OUTPUT`; a real
+  run fails fast without `$NPM_TOKEN`. To redo a failed job:
+  `gh run rerun <run-id> --job <job-id>`.
+- Workflows run on
   `${{ fromJSON(vars.CI_RUNNER_LIBS || '"ubuntu-latest"') }}` with Node 24.
