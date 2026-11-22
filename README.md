@@ -1,4 +1,4 @@
-# nxgt-domain
+# domain
 
 Domain building blocks, published as `@softistx/*`: pure, typed, no I/O.
 
