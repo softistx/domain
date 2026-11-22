@@ -48,7 +48,7 @@ A package is public from its first commit: never `"private": true`;
 - **Green bar**: `bunx biome ci`, `bun run build` (before typecheck), `bun run typecheck`,
   `bun run test`, `bun run verify:artifacts`, and a changeset for a package change.
 - Conventional Commits; one branch, one PR per slice; a worktree under
-  `~/workspace/worktrees/nxgt-domain/`.
+  `~/workspace/worktrees/domain/`.
 
 ## Publishing
 
