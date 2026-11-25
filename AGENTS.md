@@ -33,8 +33,8 @@ A package is public from its first commit: never `"private": true`;
   the workflows and `.github/actions/setup` differ from nxgt-data. There is no `bunfig.toml`.
 - `setup/action.yml` does not set `REDISMS_DISABLE_POSTINSTALL` (no Redis here).
 - `scripts/verify-artifacts.ts` names its temp directory `nxgt-domain-verify-`.
-- Bun is pinned to 1.4.4 (`packageManager` and the setup action), nxgt-data is on 1.4.3.
-- `biome.json`'s `$schema` is 2.6.3, the Biome `bun.lock` resolves.
+- Bun is pinned to 1.4.5 (`packageManager` and the setup action), nxgt-data is on 1.4.3.
+- `biome.json`'s `$schema` is 2.6.9, the Biome `bun.lock` resolves.
 - `biome.json` also ignores `.changeset/*.md`: Biome 2.6 formats Markdown and reads the frontmatter fence as a heading, which breaks every changeset.
 - No `docs/superpowers` folder.
 
