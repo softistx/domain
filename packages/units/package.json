@@ -1,6 +1,6 @@
 {
 	"name": "@softistx/units",
-	"version": "0.2.1",
+	"version": "0.2.2",
 	"description": "Units of measure without I/O: families with a linear factor, per-item conversion tables, decimal-safe rounding and frozen quantities",
 	"license": "MIT",
 	"type": "module",

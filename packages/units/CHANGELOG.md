@@ -1,5 +1,11 @@
 # @nxgt/units
 
+## 0.2.2
+
+### Patch Changes
+
+- [#29](https://github.com/softistx/domain/pull/29) [`60d66c3`](https://github.com/softistx/domain/commit/60d66c322ea8c5e479e8c6a5529c9140fbf3f6ab) Thanks [@SteveGT96](https://github.com/SteveGT96)! - publish publicly on npmjs
+
 ## 0.2.1
 
 ### Patch Changes
